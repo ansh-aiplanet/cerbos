@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  cerbos:
+    image: ghcr.io/cerbos/cerbos:latest
+    ports:
+      - "3592:3592"
+    volumes:
+      - ./policies:/policies
+    command: ["server", "--config=/policies/.cerbos.yaml"]
+
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - cerbos
+    environment:
+      - CERBOS_URL=http://cerbos:3592
+    volumes:
+      - ./static:/app/static

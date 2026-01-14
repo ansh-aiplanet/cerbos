@@ -1,0 +1,11 @@
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: default
+  resource: employee_record
+  rules:
+    - actions: ["view_name"]
+      effect: EFFECT_ALLOW
+      roles: ["admin", "user"]
+    - actions: ["view_salary"]
+      effect: EFFECT_ALLOW
+      roles: ["admin"]
